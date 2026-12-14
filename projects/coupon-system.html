@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-OIL 지류 세차쿠폰을 모바일로 — 발급부터 정산·분석까지 이어지는 변경의 개발 리딩 — 윤법공</title>
+<meta name="description" content="S-OIL 세차쿠폰 모바일 전환 개발 리딩 사례">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#09090B">
+<script src="../assets/js/theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237950F2'/%3E%3Cpath d='M9 23V9h14' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6KDuhpr8hBpKs532lmxsLzcviVOijodXvzSOgytrQes='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>["pagereveal","pageswap"].forEach(function(t){window.addEventListener(t,function(e){var v=e.viewTransition;if(v){["ready","finished","updateCallbackDone"].forEach(function(k){v[k]&&v[k].catch&&v[k].catch(function(){});});}});});</script>
+</head>
+<body data-base="../" class="is-blog">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<svg class="svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="mk"/></marker>
+  <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="mk-a"/></marker>
+  <marker id="ah-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="mk-m"/></marker>
+<marker id="cv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#A1A1AA"/></marker><marker id="cv-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7950F2"/></marker>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5V3.5h10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="square"/><circle cx="12.5" cy="12" r="1.6" fill="#fff"/></svg></span>윤법공 <span class="role">Backend &amp; Systems</span></a>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html#overview">Overview</a>
+      <a href="../index.html#work" aria-current="true">Engineering Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#stack">Tech Stack</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="bar-right">
+      <button class="theme-toggle" type="button" aria-label="라이트 모드로 전환" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article class="blog">
+  <a class="blog-back" href="../index.html#work">← 사례 목록</a>
+  <header class="blog-head">
+    <p class="blog-kicker"><span class="no">03</span>퀸텟시스템즈 · S-OIL 세차쿠폰</p>
+    <h1>S-OIL 지류 세차쿠폰을 모바일로 — 발급부터 정산·분석까지 이어지는 변경의 개발 리딩</h1>
+    <p class="blog-meta"><span>2024.10 – 2025.01</span><span>개발 리딩 · 범위 산정 · 업무 분배 · 코드 검토</span><a href="../index.html#post-coupon">요약 보기</a></p>
+    <p class="blog-lede">종이로 발급하던 세차쿠폰을 모바일로 바꾸는 일은 쿠폰 한 장이 거쳐 가는 모든 시스템의 변경을 뜻했습니다. 기존 쿠폰·정산 소스를 분석해 바꿔야 할 프로그램과 개발 범위를 정하고, 팀원 업무를 나누고, 코드를 검토해 운영에 반영했습니다.</p>
+  </header>
+
+<section id="overview">
+<h2>요약</h2>
+<p><strong class="lead-in">배경</strong>쿠폰은 CRM에서 발급되어 고객 앱으로 전달되고, 주유소 POS에서 사용되어 금결원 승인을 거친 뒤, 거래 데이터로 CRM에 적재되고, ERP·e-Biz·PRM에서 정산되며, BI에서 분석됩니다. 발급 방식을 바꾸면 이 흐름 전체가 영향을 받습니다.</p>
+<p><strong class="lead-in">제약</strong>이미 운영 중인 쿠폰·정산 흐름이 있었고, 새 기능은 그 흐름과 같은 방식으로 동작해야 했습니다.</p>
+<p><strong class="lead-in">역할</strong>변경 범위를 정의하고, 그 목록을 기준으로 업무를 나누고, 기존 흐름과의 일관성을 기준으로 코드를 검토하는 개발 리딩을 맡았습니다.</p>
+</section>
+
+<section id="architecture">
+<h2>거쳐 가는 시스템</h2>
+<p>쿠폰 한 장의 생애와 거쳐 가는 시스템입니다. 강조한 부분이 직접 개발을 맡은 범위이며, 나머지 시스템은 변경 범위 산정과 연계 개발의 대상이었습니다.</p>
+        <figure class="figure">
+          <div class="fig-head"><span class="fig-title">쿠폰의 생애와 연계 시스템</span></div>
+          <div class="fig-body fig-scroll">
+            <svg class="svg" viewBox="0 0 760 240" role="img" aria-labelledby="c5m">
+              <title id="c5m">발급(CRM, App), 사용(POS, 금결원), 적재(CRM), 정산(ERP, e-Biz·PRM), 분석(BI)으로 이어지는 쿠폰 흐름. CRM이 개발 담당 범위</title>
+              <text x="0" y="20" class="tm t3">01 발급</text><line class="ln-m" x1="0" y1="30" x2="138" y2="30"/><g data-title="CRM" data-note="CRM에서 쿠폰을 발급합니다. 개발을 맡은 범위입니다."><rect class="node-a" x="0" y="46" width="138" height="58" rx="4"/><text x="14" y="71" class="tb">CRM</text><text x="14" y="91" class="ts ta">쿠폰 발급</text></g><g data-title="App" data-note="고객은 모바일 앱에서 쿠폰을 받습니다."><rect class="node" x="0" y="120" width="138" height="58" rx="4"/><text x="14" y="145" class="tb">App</text><text x="14" y="165" class="ts t2">고객 모바일 앱</text></g><path class="ln" d="M138 75 H148" marker-end="url(#ah)"/><line class="ln-m dash" x1="69" y1="104" x2="69" y2="120"/><text x="154" y="20" class="tm t3">02 사용</text><line class="ln-m" x1="154" y1="30" x2="292" y2="30"/><g data-title="POS" data-note="주유소 POS에서 쿠폰을 사용합니다."><rect class="node" x="154" y="46" width="138" height="58" rx="4"/><text x="168" y="71" class="tb">POS</text><text x="168" y="91" class="ts t2">주유소 결제</text></g><g data-title="금결원" data-note="금결원을 통해 거래를 승인합니다."><rect class="node" x="154" y="120" width="138" height="58" rx="4"/><text x="168" y="145" class="tb">금결원</text><text x="168" y="165" class="ts t2">거래 승인</text></g><path class="ln" d="M292 75 H302" marker-end="url(#ah)"/><line class="ln-m dash" x1="223" y1="104" x2="223" y2="120"/><text x="308" y="20" class="tm t3">03 적재</text><line class="ln-m" x1="308" y1="30" x2="446" y2="30"/><g data-title="CRM" data-note="사용된 거래 데이터를 CRM에 적재합니다. 개발을 맡은 범위입니다."><rect class="node-a" x="308" y="46" width="138" height="58" rx="4"/><text x="322" y="71" class="tb">CRM</text><text x="322" y="91" class="ts ta">거래 데이터</text></g><path class="ln" d="M446 75 H456" marker-end="url(#ah)"/><text x="462" y="20" class="tm t3">04 정산</text><line class="ln-m" x1="462" y1="30" x2="600" y2="30"/><g data-title="ERP" data-note="ERP에서 정산합니다."><rect class="node" x="462" y="46" width="138" height="58" rx="4"/><text x="476" y="71" class="tb">ERP</text><text x="476" y="91" class="ts t2">정산</text></g><g data-title="e-Biz · PRM" data-note="e-Biz·PRM에서 주유소를 관리합니다."><rect class="node" x="462" y="120" width="138" height="58" rx="4"/><text x="476" y="145" class="tb">e-Biz · PRM</text><text x="476" y="165" class="ts t2">주유소 관리</text></g><path class="ln" d="M600 75 H610" marker-end="url(#ah)"/><line class="ln-m dash" x1="531" y1="104" x2="531" y2="120"/><text x="616" y="20" class="tm t3">05 분석</text><line class="ln-m" x1="616" y1="30" x2="754" y2="30"/><g data-title="BI" data-note="BI에서 쿠폰 데이터를 시각화·분석합니다."><rect class="node" x="616" y="46" width="138" height="58" rx="4"/><text x="630" y="71" class="tb">BI</text><text x="630" y="91" class="ts t2">시각화</text></g><rect class="node-a" x="0" y="218" width="14" height="14" rx="2"/><text x="22" y="230" class="ts t2">개발을 맡은 범위 (CRM)</text><rect class="node" x="200" y="218" width="14" height="14" rx="2"/><text x="222" y="230" class="ts t2">연계 시스템 · 변경 범위 산정 및 연계 개발 대상</text>
+            </svg>
+          </div>
+        </figure>
+</section>
+
+<section id="process">
+<h2>리딩 과정</h2>
+<p>업무 분배를 범위 산정에서 출발하게 했습니다. 바꿔야 할 프로그램 목록이 먼저 있어야, 누가 무엇을 맡는지와 무엇을 검토해야 하는지가 같은 기준 위에 놓입니다.</p>
+        <figure class="figure">
+          <div class="fig-head"><span class="fig-title">개발 리딩 흐름</span></div>
+          <div class="fig-body">
+            <ol class="flow">
+              <li data-title="기존 소스 분석" data-note="기존 쿠폰·정산 소스를 분석해 모바일 전환이 영향을 주는 지점을 찾았습니다."><span class="k">01</span><span class="t">기존 소스 분석</span><span>쿠폰·정산 흐름</span></li>
+              <li data-title="개발 범위 산정" data-note="바꿔야 할 프로그램 목록과 개발 범위를 정했습니다."><span class="k">02</span><span class="t">개발 범위 산정</span><span>변경 프로그램 목록</span></li>
+              <li data-title="업무 분배" data-note="프로그램 목록을 기준으로 팀원 업무를 나눴습니다."><span class="k">03</span><span class="t">업무 분배</span><span>목록 기준</span></li>
+              <li class="is-acc" data-title="코드 검토" data-note="기존 흐름과의 일관성, 하드코딩, 빠진 예외 처리를 기준으로 검토하고 수정 방향을 개발자와 함께 정했습니다."><span class="k">04</span><span class="t">코드 검토</span><span>일관성 · 하드코딩 · 예외</span></li>
+              <li data-title="운영 반영" data-note="전 시스템 연계 개발을 마친 뒤 실 운영에 반영했습니다."><span class="k">05</span><span class="t">운영 반영</span><span>전 시스템 연계</span></li>
+            </ol>
+          </div>
+        </figure>
+</section>
+
+<section id="decisions">
+<h2>코드 검토 기준</h2>
+<p>검토의 목표는 코드를 새로 다듬는 것보다, 운영 중인 쿠폰·정산 흐름과 어긋나지 않게 하는 것이었습니다. 세 가지 기준을 두고 보았고, 고칠 부분은 해당 개발자와 수정 방향을 함께 정했습니다.</p>
+        <p><strong class="lead-in">일관성</strong>기존 쿠폰·정산 흐름과 같은 패턴으로 구현됐는가</p>
+<p><strong class="lead-in">하드코딩</strong>값이 코드에 고정되어 있지 않은가</p>
+<p><strong class="lead-in">예외 처리</strong>빠진 예외 처리는 없는가</p>
+<p><strong class="lead-in">수정</strong>지적으로 끝내지 않고, 개발자와 수정 방향을 함께 정함</p>
+</section>
+
+<section id="validation">
+<h2>결과</h2>
+<ul class="blog-list results"><li><strong>연계 범위</strong> 8개 시스템 <span class="sub">· CRM · App · POS · 금결원 · ERP · BI · e-Biz · PRM</span></li><li><strong>쿠폰 생애</strong> 5단계 <span class="sub">· 발급 · 사용 · 적재 · 정산 · 분석</span></li></ul>
+</section>
+
+  <footer class="blog-foot">
+    <p class="blog-tags-h">사용 기술</p>
+    <ul class="badges" data-tech="springboot,oracle,plsql"></ul>
+    <nav class="blog-pager" aria-label="다른 글">
+      <a class="prev" href="batch-optimization.html"><span>← 이전 글</span>DB 프로시저를 Spring Batch로 옮기며, 50분 걸리던 조회 단계를 4분으로</a>
+      <a class="next" href="chat-migration.html"><span>다음 글 →</span>흩어진 채팅방 약 2만 개를 대화 손실 없이 합치는 이관 설계</a>
+    </nav>
+  </footer>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© 윤법공</span><a href="../index.html#work">← 사례 목록</a></div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+  <div class="dlg-head">
+    <h2 id="lb-title"></h2>
+    <div style="display:flex;gap:8px"><a class="btn btn--sm orig" href="#" target="_blank" rel="noopener">원본 보기 ↗</a><button class="dlg-close" type="button" data-close aria-label="닫기">✕</button></div>
+  </div>
+  <div class="dlg-body"><img alt=""></div>
+</dialog>
+
+<script src="../assets/js/approvals.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

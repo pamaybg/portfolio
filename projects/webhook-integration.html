@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연달아 보낸 메시지에 상담이 여러 개 생기지 않게 — 채널·고객 단위 순차 처리 — 윤법공</title>
+<meta name="description" content="동시 웹훅에 의한 상담 중복 생성을 채널·고객 단위 순차 처리로 해결한 사례">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#09090B">
+<script src="../assets/js/theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237950F2'/%3E%3Cpath d='M9 23V9h14' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6KDuhpr8hBpKs532lmxsLzcviVOijodXvzSOgytrQes='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>["pagereveal","pageswap"].forEach(function(t){window.addEventListener(t,function(e){var v=e.viewTransition;if(v){["ready","finished","updateCallbackDone"].forEach(function(k){v[k]&&v[k].catch&&v[k].catch(function(){});});}});});</script>
+</head>
+<body data-base="../" class="is-blog">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<svg class="svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="mk"/></marker>
+  <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="mk-a"/></marker>
+  <marker id="ah-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="mk-m"/></marker>
+<marker id="cv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#A1A1AA"/></marker><marker id="cv-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7950F2"/></marker>
+</defs></svg>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12.5V3.5h10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="square"/><circle cx="12.5" cy="12" r="1.6" fill="#fff"/></svg></span>윤법공 <span class="role">Backend &amp; Systems</span></a>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html#overview">Overview</a>
+      <a href="../index.html#work" aria-current="true">Engineering Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#stack">Tech Stack</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="bar-right">
+      <button class="theme-toggle" type="button" aria-label="라이트 모드로 전환" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article class="blog">
+  <a class="blog-back" href="../index.html#work">← 사례 목록</a>
+  <header class="blog-head">
+    <p class="blog-kicker"><span class="no">05</span>모시러 · 서버·어드민 · 외부 연동</p>
+    <h1>연달아 보낸 메시지에 상담이 여러 개 생기지 않게 — 채널·고객 단위 순차 처리</h1>
+    <p class="blog-meta"><span>2026.08 – 11 · 프리랜서</span><span>서버·어드민 · 외부 연동</span><a href="../index.html#post-cs">요약 보기</a></p>
+    <p class="blog-lede">카카오 상담톡, 문자, 이메일, 전화 녹음, 앱 채팅으로 들어오는 문의를 채널별 상담 이력으로 모았습니다. 고객이 같은 채널에서 사진 여러 장과 글을 연달아 보내면 메시지마다 알림(웹훅)이 거의 동시에 들어오는데, 이때 한 고객의 상담이 여러 개로 쪼개지지 않게 하는 것이 핵심이었습니다.</p>
+  </header>
+
+<section id="overview">
+<h2>요약</h2>
+<p>채널마다 형식이 다른 문의를 수신한 뒤, 중복과 순서를 정리하고, 전화번호로 고객·기사를 찾아 연결하고, 운영자가 등록한 키워드로 문의 유형을 분류해 하나의 상담 화면에 채널별 탭으로 보여 줍니다.</p>
+        <figure class="figure">
+          <div class="fig-head"><span class="fig-title">다채널 문의의 통합 흐름</span></div>
+          <div class="fig-body fig-scroll">
+            <svg class="svg" viewBox="0 0 760 300" role="img" aria-labelledby="c4f">
+              <title id="c4f">다섯 채널의 문의가 수신, 중복·순서 정리, 회원 연결, 자동 분류를 거쳐 상담 화면으로 모이고, 첨부파일은 Azure Blob에 보존된다</title>
+              <rect class="node" x="0" y="14" width="124" height="34" rx="4"/><text x="14" y="36" class="ts">카카오 상담톡</text><path class="ln-m" d="M124 31 C142 31 142 128 156 128" marker-end="url(#ah-m)"/><rect class="node" x="0" y="62" width="124" height="34" rx="4"/><text x="14" y="84" class="ts">문자 (SMS)</text><path class="ln-m" d="M124 79 C142 79 142 128 156 128" marker-end="url(#ah-m)"/><rect class="node" x="0" y="110" width="124" height="34" rx="4"/><text x="14" y="132" class="ts">이메일</text><path class="ln-m" d="M124 127 C142 127 142 128 156 128" marker-end="url(#ah-m)"/><rect class="node" x="0" y="158" width="124" height="34" rx="4"/><text x="14" y="180" class="ts">전화 녹음</text><path class="ln-m" d="M124 175 C142 175 142 128 156 128" marker-end="url(#ah-m)"/><rect class="node" x="0" y="206" width="124" height="34" rx="4"/><text x="14" y="228" class="ts">앱 채팅</text><path class="ln-m" d="M124 223 C142 223 142 128 156 128" marker-end="url(#ah-m)"/>
+              <g data-title="수신" data-note="상담톡·문자 알림(웹훅), 이메일, 통화 녹음을 받습니다. 웹훅에는 처리 전에 성공 응답부터 돌려줍니다.">
+                <rect class="node" x="160" y="98" width="104" height="60" rx="4"/><text x="174" y="124" class="tb">수신</text><text x="174" y="144" class="tm t3">웹훅</text>
+              </g>
+              <path class="ln" d="M264 128 H282" marker-end="url(#ah)"/>
+              <g data-title="중복·순서 정리" data-note="이미 받은 메시지는 고유 ID로 건너뛰고, 같은 채널·같은 고객의 메시지는 차례대로 처리합니다.">
+                <rect class="node-a" x="288" y="98" width="110" height="60" rx="4"/><text x="302" y="124" class="tb">중복·순서</text><text x="302" y="144" class="ts ta">키 단위 순차</text>
+              </g>
+              <path class="ln" d="M398 128 H416" marker-end="url(#ah)"/>
+              <g data-title="회원 연결" data-note="전화번호로 고객·기사를 찾고, 없으면 비회원으로 연결합니다.">
+                <rect class="node" x="422" y="98" width="100" height="60" rx="4"/><text x="436" y="124" class="tb">회원 연결</text><text x="436" y="144" class="ts t2">전화번호</text>
+              </g>
+              <path class="ln" d="M522 128 H540" marker-end="url(#ah)"/>
+              <g data-title="자동 분류" data-note="운영자가 등록한 키워드로 문의 유형을 지정합니다.">
+                <rect class="node" x="546" y="98" width="96" height="60" rx="4"/><text x="560" y="124" class="tb">자동 분류</text><text x="560" y="144" class="ts t2">키워드</text>
+              </g>
+              <path class="ln" d="M642 128 H660" marker-end="url(#ah)"/>
+              <g data-title="상담 화면" data-note="채널별 탭으로 한 곳에서 상담 이력을 봅니다.">
+                <rect class="node" x="666" y="98" width="94" height="60" rx="4"/><text x="680" y="124" class="tb">상담 화면</text><text x="680" y="144" class="ts t2">채널별 탭</text>
+              </g>
+              <path class="ln-m dash" d="M212 158 V236 H286" marker-end="url(#ah-m)"/>
+              <g data-title="첨부파일 보존" data-note="카카오가 주는 첨부파일 링크는 시간이 지나면 열리지 않아, 받자마자 자체 저장소(Azure Blob)로 옮겨 보존합니다.">
+                <rect class="node" x="292" y="214" width="200" height="44" rx="4"/><text x="306" y="241" class="ts">첨부파일 → Azure Blob</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+</section>
+
+<section id="challenge">
+<h2>문제와 원인</h2>
+<h3>어떤 문제였나</h3>
+<p>같은 채널에서 사진 3장과 글 1개를 연달아 보낸 고객의 알림 4건이 거의 동시에 도착하면, 한 고객의 상담이 <strong>최대 4개</strong> 생길 수 있었습니다.</p>
+<p><strong class="lead-in">왜 생기나</strong>서버는 들어온 요청을 동시에 처리합니다. 첫 요청이 상담을 조회하고 만드는 동안 두 번째 요청도 같은 조회를 해서, 둘 다 "진행 중인 상담 없음"을 보게 됩니다. "조회해서 없으면 만들기"가 겹치는 문제입니다.</p>
+        <figure class="figure">
+          <div class="fig-head"><span class="fig-title">동시에 처리할 때 · 상담이 중복 생성되는 과정</span></div>
+          <div class="fig-body fig-scroll">
+            <svg class="svg" viewBox="0 0 760 330" role="img" aria-labelledby="c4s">
+              <title id="c4s">두 요청이 동시에 진행 중 상담을 조회해 둘 다 없음을 받고, 각자 상담을 생성해 한 고객의 상담이 둘이 된다</title>
+              <rect class="node" x="20" y="10" width="120" height="36" rx="4"/><text x="80" y="33" text-anchor="middle" class="tb">웹훅 알림</text>
+              <rect class="node" x="200" y="10" width="120" height="36" rx="4"/><text x="260" y="33" text-anchor="middle" class="tb">처리 ① 사진 1</text>
+              <rect class="node" x="380" y="10" width="120" height="36" rx="4"/><text x="440" y="33" text-anchor="middle" class="tb">처리 ② 사진 2</text>
+              <rect class="node" x="600" y="10" width="120" height="36" rx="4"/><text x="660" y="33" text-anchor="middle" class="tb">상담 데이터</text>
+              <line class="ln-m dash" x1="80" y1="46" x2="80" y2="300"/><line class="ln-m dash" x1="260" y1="46" x2="260" y2="300"/><line class="ln-m dash" x1="440" y1="46" x2="440" y2="300"/><line class="ln-m dash" x1="660" y1="46" x2="660" y2="300"/>
+              <path class="ln" d="M80 76 H254" marker-end="url(#ah)"/><text x="90" y="70" class="tm t3">알림 1</text>
+              <path class="ln" d="M80 96 H434" marker-end="url(#ah)"/><text x="270" y="90" class="tm t3">알림 2 · 거의 동시</text>
+              <path class="ln" d="M260 130 H654" marker-end="url(#ah)"/><text x="270" y="124" class="ts">진행 중인 상담 조회</text>
+              <path class="ln" d="M440 150 H654" marker-end="url(#ah)"/><text x="450" y="144" class="ts">진행 중인 상담 조회</text>
+              <path class="ln-m dash" d="M660 180 H266" marker-end="url(#ah-m)"/><text x="560" y="174" class="ts t2">없음</text>
+              <path class="ln-m dash" d="M660 200 H446" marker-end="url(#ah-m)"/><text x="560" y="214" class="ts t2">없음</text>
+              <path class="ln" d="M260 240 H654" marker-end="url(#ah)"/><text x="270" y="234" class="ts">상담 생성</text>
+              <path class="ln" d="M440 262 H654" marker-end="url(#ah)"/><text x="450" y="256" class="ts">상담 생성</text>
+              <rect class="node-d" x="600" y="276" width="160" height="40" rx="4"/>
+              <line class="x" x1="612" y1="290" x2="622" y2="300"/><line class="x" x1="622" y1="290" x2="612" y2="300"/>
+              <text x="630" y="300" class="ts">한 고객 · 상담 2개</text>
+            </svg>
+          </div>
+          <figcaption>4건이 모두 겹치면 각자 "진행 중인 상담 없음"으로 판단해 한 고객의 상담이 최대 4개까지 생길 수 있습니다. 도식은 그중 두 건을 나타냅니다.</figcaption>
+        </figure>
+</section>
+
+<section id="architecture">
+<h2>같은 고객의 알림은 차례대로</h2>
+<p>채널과 고객을 묶은 키로 앞 처리가 끝난 뒤에 다음을 실행하게 하고, 다른 고객끼리는 그대로 동시에 처리되게 했습니다. 첫 건이 상담을 만들고, 나머지는 그 상담에 이어 붙습니다.</p>
+        <figure class="figure">
+          <div class="fig-head"><span class="fig-title">키 단위 대기열 · 같은 키는 순차, 다른 키는 병렬</span></div>
+          <div class="fig-body fig-scroll">
+            <svg class="svg" viewBox="0 0 760 250" role="img" aria-labelledby="c4q">
+              <title id="c4q">고객 A의 상담톡 알림 4건은 차례로 처리되고, 고객 B의 상담톡과 고객 A의 문자는 별도 키로 동시에 처리된다</title>
+              <path class="ln-m" d="M200 222 H750" marker-end="url(#ah-m)"/><text x="750" y="242" text-anchor="end" class="tm t3">시간</text>
+              <g data-title="키 · 고객 A + 상담톡" data-note="상담톡 키는 채널 계정 + 사용자입니다. 같은 키의 알림 4건이 차례대로 처리되어, 첫 건만 상담을 만들고 나머지는 이어 붙습니다.">
+                <text x="0" y="46" class="tb">고객 A · 상담톡</text><text x="0" y="64" class="tm t3">채널 계정 + 사용자</text>
+                <rect class="node-a" x="200" y="34" width="120" height="34" rx="3"/><text x="212" y="56" class="ts">사진 1 · 상담 생성</text>
+                <rect class="node" x="328" y="34" width="120" height="34" rx="3"/><text x="340" y="56" class="ts t2">사진 2 · 이어 붙임</text>
+                <rect class="node" x="456" y="34" width="120" height="34" rx="3"/><text x="468" y="56" class="ts t2">사진 3 · 이어 붙임</text>
+                <rect class="node" x="584" y="34" width="120" height="34" rx="3"/><text x="596" y="56" class="ts t2">글 · 이어 붙임</text>
+              </g>
+              <g data-title="키 · 고객 B + 상담톡" data-note="다른 고객은 다른 키이므로 고객 A를 기다리지 않고 동시에 처리됩니다.">
+                <text x="0" y="116" class="tb">고객 B · 상담톡</text><text x="0" y="134" class="tm t3">다른 키 · 기다리지 않음</text>
+                <rect class="node-a" x="210" y="104" width="120" height="34" rx="3"/><text x="222" y="126" class="ts">글 · 상담 생성</text>
+                <rect class="node" x="338" y="104" width="120" height="34" rx="3"/><text x="350" y="126" class="ts t2">글 · 이어 붙임</text>
+              </g>
+              <g data-title="키 · 고객 A + 문자" data-note="문자 키는 수신 번호 유형 + 전화번호입니다. 같은 고객이라도 채널이 다르면 채널별 상담 이력으로 따로 처리됩니다.">
+                <text x="0" y="186" class="tb">고객 A · 문자</text><text x="0" y="204" class="tm t3">수신 번호 유형 + 전화번호</text>
+                <rect class="node-a" x="222" y="174" width="120" height="34" rx="3"/><text x="234" y="196" class="ts">문자 · 상담 생성</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+</section>
+
+<section id="decisions">
+<h2>어떤 방법을 골랐나</h2>
+<p>대기열을 어디에 둘지는 현재 서버 구성에 맞춰 정했고, 구성이 바뀌면 필요한 변경을 설계 제약으로 함께 남겼습니다.</p>
+        <table class="decision">
+          <thead><tr><th scope="col">대기열 위치</th><th scope="col">적용 조건</th><th scope="col">상태</th></tr></thead>
+          <tbody>
+            <tr class="is-chosen"><th scope="row">서버 메모리 대기열<span class="pick">현재 선택</span></th><td>지금의 서버 구성에서는 서버 메모리 대기열로 충분</td><td>구현</td></tr>
+            <tr><th scope="row">공용 대기열 (Redis 등)</th><td>서버를 여러 대로 늘리면 같은 키의 알림이 다른 서버로 갈 수 있어 필요</td><td>확장 시 필요 · 구현하지 않음</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:24px"><span class="h">제약</span>현재 구현은 단일 서버 구성을 전제로 합니다. 다중 서버로 확장하려면 키 단위 순서를 서버 간에 공유하는 공용 대기열이 필요합니다.</p>
+</section>
+
+<section id="implementation">
+<h2>구현</h2>
+<h3 style="margin-top:0">같은 알림이 다시 와도 한 번만</h3>
+        <ol class="flow">
+          <li><span class="k">01</span><span class="t">알림 수신</span><span>웹훅 도착</span></li>
+          <li><span class="k">02</span><span class="t">성공 응답 먼저</span><span>응답 지연으로 인한 재전송 감소</span></li>
+          <li class="is-acc"><span class="k">03</span><span class="t">고유 메시지 ID 확인</span><span>이미 받은 메시지면 건너뜀</span></li>
+          <li><span class="k">04</span><span class="t">키 단위 처리</span><span>채널 + 고객 순서대로</span></li>
+        </ol>
+        <h3>사라지는 첨부파일 지키기</h3>
+        <ol class="flow">
+          <li><span class="k">카카오</span><span class="t">첨부파일 링크</span><span>시간이 지나면 열리지 않음</span></li>
+          <li><span class="k">서버</span><span class="t">받자마자 내려받기</span><span>수신 시점에 처리</span></li>
+          <li class="is-acc"><span class="k">저장소</span><span class="t">Azure Blob 저장</span><span>자체 저장소로 보존</span></li>
+        </ol>
+</section>
+
+  <footer class="blog-foot">
+    <p class="blog-tags-h">사용 기술</p>
+    <ul class="badges" data-tech="nodejs,express,webhook,azureblob,kakao"></ul>
+    <nav class="blog-pager" aria-label="다른 글">
+      <a class="prev" href="chat-migration.html"><span>← 이전 글</span>흩어진 채팅방 약 2만 개를 대화 손실 없이 합치는 이관 설계</a>
+      <a class="next" href="multi-tenant-rbac.html"><span>다음 글 →</span>Next.js 도입과 테넌트별 역할 기반 권한(RBAC) 모델 설계</a>
+    </nav>
+  </footer>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><span>© 윤법공</span><a href="../index.html#work">← 사례 목록</a></div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+  <div class="dlg-head">
+    <h2 id="lb-title"></h2>
+    <div style="display:flex;gap:8px"><a class="btn btn--sm orig" href="#" target="_blank" rel="noopener">원본 보기 ↗</a><button class="dlg-close" type="button" data-close aria-label="닫기">✕</button></div>
+  </div>
+  <div class="dlg-body"><img alt=""></div>
+</dialog>
+
+<script src="../assets/js/approvals.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

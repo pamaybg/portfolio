@@ -1,0 +1,36 @@
+/* Print / PDF — white paper, black ink, no chrome */
+@media print {
+  :root {
+    --bg: #fff; --bg-2: #fff; --card: #f4f4f5; --surface: #f4f4f5; --border: #d4d4d8; --border-strong: #a1a1aa;
+    --text: #000; --text-2: #27272a; --muted: #52525b; --accent: #5F3DC4; --accent-hi: #5F3DC4; --accent-bg: #F1ECFE; --accent-line: #5F3DC4;
+  }
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #000; font-size: 10.5pt; }
+  .site-header, .case-subnav, .hero-art .art-tag, .screens, .rail-hint, .nav, .nav-toggle, .filters, .btn-row, .pager, .skip-link, .dlg-close, .crumbs, dialog { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: #000; text-decoration: none; }
+  .section { padding: 28pt 0; break-inside: auto; }
+  .hero { padding: 0 0 24pt; }
+  .hero h1 { font-size: 30pt; }
+  .figure, .metric, .tl-row, .practice-row, .box, .flow > li, .statrow, .decision tr, .qa dd { break-inside: avoid; }
+  .figure { border-color: #d4d4d8; }
+  .fig-scroll { overflow: visible; }
+  .fig-scroll > svg { min-width: 0; }
+  .case-body { grid-template-columns: 1fr; padding-top: 24pt; }
+  .article > section { padding-bottom: 28pt; }
+  .shot img { height: 180px; }
+  .contact .links a span:last-child { display: none; }
+  .dg-note { display: none; }
+  .cover, .pcard-cover, .case-hero-visual, .acard-thumb { background-color: #0A0A0B !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kpi.is-accent, .era.is-now { background: #fff !important; border-color: #5F3DC4 !important; color: #000; }
+  .kpi.is-accent *, .era.is-now * { color: #000 !important; }
+  .pcard, .acard, .metric, .kpi, .practice-row, .skill-area, .era { break-inside: avoid; }
+  .tile .tip { display: none; }
+  .showcase, .addl { grid-template-columns: 1fr 1fr !important; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { max-width: 360px; }
+  .theme-toggle, .post-tabs { display: none !important; }
+  .posts { grid-template-columns: 1fr 1fr 1fr !important; gap: 12pt !important; }
+  .post-card { break-inside: avoid; box-shadow: none !important; transform: none !important; }
+  .post-thumb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

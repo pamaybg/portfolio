@@ -1,0 +1,6 @@
+# 사이트에 필요 없는 파일 (내부 메모·도구)
+REVIEW_NOTES.md
+QA_REPORT.md
+README.md
+CHANGELOG.md
+tools/
