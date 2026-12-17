@@ -158,13 +158,13 @@ window.POSTS = [
    "springboot",
    "oracle"
   ],
-  "result": "오픈 후 현재도 운영 중",
+  "result": "오픈 후 운영했습니다",
   "kind": "데이터 모델링",
   "no": "07",
   "heading": "S-OIL 이벤트·리워드·캠페인을 '프로모션' 하나로 — 따로 관리하던 세 기능을 한 구조로",
   "lead": "",
   "thumb": "assets/images/thumbs/promotion.jpg",
-  "body": "<div class=\"p-dia\">\n<div class=\"p-tree\">\n<div class=\"p-lvl\"><div class=\"p-node p-bad\"><b>이벤트</b><span>개별 관리</span></div><div class=\"p-node p-bad\"><b>리워드</b><span>개별 관리</span></div><div class=\"p-node p-bad\"><b>캠페인</b><span>개별 관리</span></div></div>\n<div class=\"p-lvl\"><span class=\"p-arrow\">↓ 통합</span></div>\n<div class=\"p-lvl\"><div class=\"p-node p-good\"><b>프로모션</b><span>공통 개념으로 재모델링</span></div></div>\n<div class=\"p-lvl\"><span class=\"p-arrow\">├</span><div class=\"p-node\"><b>당첨 방식</b><span>구매 후 즉시 · 응모 후 즉시 · 응모 후 일괄</span></div><span class=\"p-arrow\">├</span><div class=\"p-node\"><b>대상</b><span>전체 · 특정 대상자 집단</span></div><span class=\"p-arrow\">└</span><div class=\"p-node\"><b>처리</b><span>경품 · 응모 · 추첨 · 보상 · 메시지 발송</span></div></div>\n</div>\n</div>\n<dl class=\"p-rows\">\n<dt>문제</dt><dd>경품·응모·추첨·보상을 다루는 이벤트·리워드·캠페인이 따로 관리되고 있었고, 고객사는 이를 하나로 합쳐 관리하길 원했습니다.</dd>\n<dt>해결</dt><dd>세 개념을 아우르는 상위 개념을 정의해 데이터 모델과 화면을 다시 설계했습니다. 오류가 나면 업무 단위로 한꺼번에 되돌리도록 트랜잭션을 묶었습니다.</dd>\n<dt>결과</dt><dd class=\"p-result\">오픈 후 현재도 운영 중</dd>\n</dl>"
+  "body": "<div class=\"p-dia\">\n<div class=\"p-tree\">\n<div class=\"p-lvl\"><div class=\"p-node p-bad\"><b>이벤트</b><span>개별 관리</span></div><div class=\"p-node p-bad\"><b>리워드</b><span>개별 관리</span></div><div class=\"p-node p-bad\"><b>캠페인</b><span>개별 관리</span></div></div>\n<div class=\"p-lvl\"><span class=\"p-arrow\">↓ 통합</span></div>\n<div class=\"p-lvl\"><div class=\"p-node p-good\"><b>프로모션</b><span>공통 개념으로 재모델링</span></div></div>\n<div class=\"p-lvl\"><span class=\"p-arrow\">├</span><div class=\"p-node\"><b>당첨 방식</b><span>구매 후 즉시 · 응모 후 즉시 · 응모 후 일괄</span></div><span class=\"p-arrow\">├</span><div class=\"p-node\"><b>대상</b><span>전체 · 특정 대상자 집단</span></div><span class=\"p-arrow\">└</span><div class=\"p-node\"><b>처리</b><span>경품 · 응모 · 추첨 · 보상 · 메시지 발송</span></div></div>\n</div>\n</div>\n<dl class=\"p-rows\">\n<dt>문제</dt><dd>경품·응모·추첨·보상을 다루는 이벤트·리워드·캠페인이 따로 관리되고 있었고, 고객사는 이를 하나로 합쳐 관리하길 원했습니다.</dd>\n<dt>해결</dt><dd>세 개념을 아우르는 상위 개념을 정의해 데이터 모델과 화면을 다시 설계했습니다. 오류가 나면 업무 단위로 한꺼번에 되돌리도록 트랜잭션을 묶었습니다.</dd>\n<dt>결과</dt><dd class=\"p-result\">오픈 후 운영했습니다</dd>\n</dl>"
  },
  {
   "id": "survey",
@@ -180,13 +180,13 @@ window.POSTS = [
    "oracle",
    "jsp"
   ],
-  "result": "분기마다 5만 명 발송 · 운영 중",
+  "result": "분기마다 5만 명에게 발송하며 운영했습니다",
   "kind": "신규 개발",
   "no": "08",
   "heading": "S-OIL 고객 설문 시스템 — 대상자 추출부터 보상 지급·집계까지",
   "lead": "",
   "thumb": "assets/images/thumbs/survey.jpg",
-  "body": "<div class=\"p-dia\">\n<div class=\"p-scroll-x\">\n<div class=\"p-pipe\">\n<div class=\"p-step\"><b>대상자 추출</b><span>기존 CRM 대상자 집단 재사용</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>링크 발송</b><span>기존 발송 시스템</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>응답 검증</b><span>중복 응답, 기한 만료</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>보상 지급</b><span>응답자 리워드</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>집계·보고</b><span>BI 분석용 집계 데이터, 관리자에게 자동 메일</span></div>\n</div>\n</div>\n</div>\n<dl class=\"p-rows\">\n<dt>결과</dt><dd class=\"p-result\">분기마다 5만 명에게 발송하며 현재도 운영 중</dd>\n</dl>"
+  "body": "<div class=\"p-dia\">\n<div class=\"p-scroll-x\">\n<div class=\"p-pipe\">\n<div class=\"p-step\"><b>대상자 추출</b><span>기존 CRM 대상자 집단 재사용</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>링크 발송</b><span>기존 발송 시스템</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>응답 검증</b><span>중복 응답, 기한 만료</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>보상 지급</b><span>응답자 리워드</span></div><div class=\"p-arrow\">→</div>\n<div class=\"p-step\"><b>집계·보고</b><span>BI 분석용 집계 데이터, 관리자에게 자동 메일</span></div>\n</div>\n</div>\n</div>\n<dl class=\"p-rows\">\n<dt>결과</dt><dd class=\"p-result\">분기마다 5만 명에게 발송하며 운영했습니다</dd>\n</dl>"
  },
  {
   "id": "rbac",
